@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>RuaAoEstrelato.com</title>
+<meta name="description" content="RuaAoEstrelato.com: o jogo de futebol modo carreira. Comece na rua, vire jogador profissional, ganhe prêmios e jogue por vários times.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#000;--grafite:#0e0e10;--vermelho:#e10600;--amarelo:#ffd400;--branco:#fff;--cinza:#c9c9cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--preto);color:var(--branco);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.btn,.nav a{font-family:Anton,Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:.5px}
+.btn{font-size:clamp(28px,6vw,42px);font-style:italic;color:var(--branco);background:linear-gradient(180deg,#ff2a1f,var(--vermelho));border:4px solid var(--preto);border-radius:12px;padding:12px 56px;cursor:pointer;text-shadow:3px 3px 0 var(--preto);box-shadow:0 7px 0 #7a0300,0 0 0 4px var(--amarelo),0 14px 30px rgba(0,0,0,.5);animation:pulsar 1.5s ease-in-out infinite;transition:transform .08s,box-shadow .08s}
+@media (hover:hover){.btn:hover{filter:brightness(1.12)}}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #7a0300,0 0 0 4px var(--amarelo)}
+.btn:focus-visible,a:focus-visible{outline:4px solid var(--branco);outline-offset:5px}
+@keyframes pulsar{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.btn{animation:none}html{scroll-behavior:auto}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.88);border-bottom:3px solid var(--vermelho)}
+.logo{font-size:22px;color:var(--branco);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--amarelo)}
+.nav ul{display:flex;gap:22px;margin:0;padding:0;list-style:none}
+.nav a{color:var(--cinza);text-decoration:none;font-size:17px}
+.nav a:hover{color:var(--amarelo)}
+.nav .btn{font-size:18px;padding:6px 22px;min-height:44px;animation:none;box-shadow:0 3px 0 #7a0300,0 0 0 2px var(--amarelo)}
+@media (max-width:640px){.nav ul{display:none}}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center;padding:100px 24px 220px;background:linear-gradient(180deg,#14072b 0%,#6a1230 38%,#d4380d 68%,#ff9d1a 100%);background-color:#6a1230}
+#cena{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%}
+.hero-txt{position:relative;max-width:1100px;width:100%;margin:0 auto}
+h1{margin:0;font-size:clamp(54px,12vw,150px);line-height:.92;font-style:italic;text-transform:uppercase;color:var(--branco);-webkit-text-stroke:3px var(--preto);paint-order:stroke fill;text-shadow:6px 6px 0 var(--vermelho)}
+.hero p{max-width:30em;margin:18px 0 30px;font-size:clamp(18px,2.4vw,22px);color:var(--branco);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+section.bloco{padding:72px 24px;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(34px,6vw,56px);margin:0 0 8px;font-style:italic;text-transform:uppercase;color:var(--amarelo)}
+.sub{color:var(--cinza);max-width:34em;margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.card{background:var(--grafite);border:3px solid var(--amarelo);border-radius:10px;padding:24px;box-shadow:7px 7px 0 var(--vermelho)}
+.card h3{margin:0 0 8px;font-size:28px;text-transform:uppercase}
+.card p{margin:0;color:var(--cinza)}
+.card svg{width:52px;height:52px;margin-bottom:12px}
+.trilha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;counter-reset:p}
+.trilha li{counter-increment:p;border-top:6px solid var(--vermelho);padding-top:12px;font-family:Anton,Impact,sans-serif;font-size:26px;text-transform:uppercase}
+.trilha li::before{content:counter(p);display:block;color:var(--amarelo);font-size:46px;line-height:1}
+.trilha li small{display:block;margin-top:4px;font:600 15px/1.4 Nunito,sans-serif;text-transform:none;color:var(--cinza)}
+.final{text-align:center;padding:80px 24px 90px;background:var(--grafite);border-top:4px solid var(--amarelo)}
+.final h2{color:var(--branco)}
+.final .btn{margin-top:26px}
+footer{padding:22px;text-align:center;color:var(--cinza);font-size:14px;background:var(--preto)}
+#carregando{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;background:radial-gradient(circle at 50% 30%,#0a4fd6,#06122e 80%);background-color:#06122e}
+#carregando img{display:block;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100svh - 150px);width:auto;height:auto;border:5px solid var(--preto);border-radius:16px;box-shadow:0 0 0 4px var(--amarelo),0 18px 40px rgba(0,0,0,.6)}
+.barra{width:min(92vw,620px)}
+.trilho{height:28px;background:var(--preto);border:4px solid var(--amarelo);border-radius:16px;overflow:hidden}
+#fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#ff2a1f 0 14px,#c00500 14px 28px);transition:width .09s linear}
+.info{display:flex;justify-content:space-between;margin-top:8px;font:400 20px Anton,Impact,sans-serif;font-style:italic}
+#jogo{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:var(--preto);border-bottom:3px solid var(--vermelho)}
+.topo button{font:400 15px Anton,Impact,sans-serif;color:var(--preto);background:var(--amarelo);border:2px solid var(--branco);border-radius:8px;padding:7px 16px;cursor:pointer}
+#area{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--grafite)}
+#area iframe{flex:1;align-self:stretch;border:0;width:100%;display:block}
+#area{min-height:0}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78)}
+.modal p{margin:10px 0 0}
+.ig{display:inline-block;min-height:44px;margin-top:10px;padding:8px 22px;color:var(--preto);background:var(--amarelo);border:3px solid var(--branco);border-radius:10px;font:400 24px Anton,Impact,sans-serif;text-decoration:none;line-height:1.5}
+@media (max-width:400px){.nav .btn{font-size:15px}}
+@media (max-height:500px){.hero{padding-top:84px;padding-bottom:150px}#carregando img{max-height:calc(100vh - 110px);max-height:calc(100svh - 110px)}}
+#login{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#14072b,#6a1230 45%,#d4380d 80%,#ff9d1a);background-color:#6a1230}
+.caixa{width:min(100%,460px);background:rgba(0,0,0,.9);border:4px solid var(--amarelo);border-radius:14px;padding:28px 24px;box-shadow:8px 8px 0 var(--vermelho);text-align:center}
+.caixa h2{font-size:clamp(32px,8vw,44px)}
+label{display:block;text-align:left;margin:14px 0 6px;color:var(--cinza);font-size:15px}
+input,select{width:100%;font:700 17px Nunito,sans-serif;color:var(--branco);background:var(--grafite);border:3px solid var(--amarelo);border-radius:8px;padding:11px 12px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--branco);outline-offset:2px}
+.btn.peq{font-size:28px;padding:10px 40px;margin-top:22px;animation:none}
+.selo{display:inline-block;margin:14px 0 0;padding:6px 14px;background:var(--preto);border:2px solid var(--amarelo);border-radius:20px;color:var(--amarelo);font-size:15px}
+#erro{color:#ff8a80;min-height:1.4em;margin:10px 0 0}
+.sair-conta{font:inherit;color:var(--cinza);background:none;border:0;text-decoration:underline;cursor:pointer}
+#salvo{color:var(--amarelo)}
+button,input{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.nav{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:380px){.logo{font-size:17px}.nav .btn{padding:6px 14px;font-size:16px}}
+</style>
+</head>
+<body>
+<div id="login"><div class="caixa">
+  <div class="logo">RuaAoEstrelato<span>.com</span></div>
+  <h2 id="lt">Crie seu login</h2>
+  <p class="sub" style="margin:0 auto">Coloque suas informações. Elas são salvas na hora e ficam guardadas quando você voltar.</p>
+  <p id="espera">Carregando...</p>
+  <div id="form-login" hidden><label>Seu nome<input data-campo="nome" maxlength="40" autocomplete="name"></label>
+<label>E-mail<input data-campo="email" type="email" inputmode="email" maxlength="80" autocomplete="email"></label>
+    <p id="erro" role="alert"></p>
+    <button class="btn peq" type="button" id="entrar">CRIAR LOGIN</button>
+  </div>
+  <div class="selo" data-contador></div>
+</div></div>
+<div id="home" hidden>
+  <nav class="nav">
+    <a class="logo" href="#topo">RuaAoEstrelato<span>.com</span></a>
+    <ul><li><a href="#carreira">Carreira</a></li><li><a href="#premios">Prêmios</a></li><li><a href="#times">Times</a></li><li><a href="#trilha">História</a></li><li><a href="#perfil">Perfil</a></li></ul>
+    <button class="btn" type="button" id="btn-info" aria-haspopup="dialog">INFORMAÇÕES</button>
+  </nav>
+  <header class="hero" id="topo">
+    <svg id="cena" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+    <div class="hero-txt">
+      <div class="selo" id="ola"></div>
+      <h1>Rua ao<br>Estrelato</h1>
+      <p>O jogo de futebol modo carreira. Comece jogando bola na rua, vire jogador profissional, ganhe prêmios e vista a camisa dos grandes times.</p>
+      <button class="btn" type="button" data-jogar>JOGAR</button>
+      <div><div class="selo" data-contador></div></div>
+    </div>
+  </header>
+  <section class="bloco" id="carreira">
+    <h2>Modo carreira</h2>
+    <p class="sub">Crie o seu jogador e escreva a sua própria história, partida por partida.</p>
+    <div class="cards">
+      <div class="card"><svg viewBox="0 0 52 52" fill="none" stroke="#ffd400" stroke-width="3"><circle cx="26" cy="26" r="21"/><path d="M26 13l10 7-4 12H20l-4-12z"/></svg><h3>Vire um craque</h3><p>Treine, melhore chute, passe e drible e suba de nível a cada jogo.</p></div>
+      <div class="card" id="premios"><svg viewBox="0 0 52 52" fill="none" stroke="#ffd400" stroke-width="3"><path d="M14 6h24v12a12 12 0 0 1-24 0z"/><path d="M14 10H6v4a8 8 0 0 0 8 8M38 10h8v4a8 8 0 0 1-8 8M26 30v10M16 46h20"/></svg><h3>Ganhe prêmios</h3><p>Artilheiro, melhor jogador do campeonato e muito mais. Lote a estante de troféus.</p></div>
+      <div class="card" id="times"><svg viewBox="0 0 52 52" fill="none" stroke="#ffd400" stroke-width="3"><path d="M17 8l-11 8 5 8 6-3v21h18V21l6 3 5-8-11-8c-2 4-10 4-12 0z"/></svg><h3>Jogue por vários times</h3><p>Receba propostas, escolha o seu próximo clube e vista camisas diferentes na carreira.</p></div>
+    </div>
+  </section>
+  <section class="bloco" id="trilha">
+    <h2>Sonhe. Jogue. Evolua.</h2>
+    <p class="sub">O caminho de um jogador de verdade, do campinho ao topo.</p>
+    <ol class="trilha">
+      <li>A rua<small>Bola no pé e muito talento.</small></li>
+      <li>A peneira<small>A primeira chance num time.</small></li>
+      <li>O profissional<small>Contrato, titularidade e fama.</small></li>
+      <li>A seleção<small>A camisa mais pesada.</small></li>
+      <li>O estrelato<small>Camisa 10 e a torcida cantando.</small></li>
+    </ol>
+  </section>
+  <section class="bloco" id="perfil">
+    <h2>Seu perfil</h2>
+    <p class="sub">Tudo o que você mudar aqui é salvo na hora. <span id="salvo"></span></p>
+    <div class="card" style="max-width:480px"><label>Seu nome<input data-campo="nome" maxlength="40" autocomplete="name"></label>
+<label>E-mail<input data-campo="email" type="email" inputmode="email" maxlength="80" autocomplete="email"></label></div>
+  </section>
+  <section class="final">
+    <h2>Pronto para começar a sua história?</h2>
+    <button class="btn" type="button" data-jogar>JOGAR</button>
+  </section>
+  <footer>© 2026 RuaAoEstrelato.com · <button class="sair-conta" type="button" id="sair-conta">Sair da conta</button></footer>
+</div>
+
+<div id="info" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-t">
+  <div class="caixa">
+    <h2 id="info-t">Sobre o criador</h2>
+    <p>Rua ao Estrelato é um jogo de futebol modo carreira criado por <b>Marcelo</b>.</p>
+    <p>Instagram oficial:</p>
+    <a class="ig" href="https://www.instagram.com/marcel0_og" target="_blank" rel="noopener">@marcel0_og</a>
+    <div><button class="btn peq" type="button" id="info-x">FECHAR</button></div>
+  </div>
+</div>
+<div id="carregando" hidden>
+  <img alt="Capa do jogo Rua ao Estrelato" data-capa>
+  <div class="barra" role="progressbar" aria-label="Carregando o jogo">
+    <div class="trilho"><div id="fill"></div></div>
+    <div class="info"><span id="frase">Amarrando as chuteiras...</span><span id="pct">0%</span></div>
+  </div>
+</div>
+
+<div id="jogo" hidden>
+  <div class="topo"><b class="logo">RuaAoEstrelato<span style="color:#ffd400">.com</span></b><button type="button" id="sair">Sair</button></div>
+  <div id="area"><p>O jogo vai aparecer aqui assim que o arquivo for adicionado.</p></div>
+</div>
+
+<script>
+var CAPA="capa.png";
+var JOGO_URL="jogo.html";var JOGO_B64="";
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll("[data-capa]").forEach(function(i){i.src=CAPA});
+function rnd(s){return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+function cena(){
+  var r=rnd(11),o="";
+  o+='<circle cx="1010" cy="268" r="150" fill="#ffc21a"/>';
+  o+='<path d="M760 530 Q1010 170 1260 530Z" fill="#0b0505"/>';
+  o+='<g transform="translate(960,206)" fill="#000"><circle cx="50" cy="9" r="8"/><path d="M2 30L40 22H60L98 30V37L62 33H38L2 37Z"/><path d="M40 22H60L67 84H33Z"/><path d="M31 84H69L75 114H25Z"/><rect x="16" y="114" width="68" height="24"/></g>';
+  function casas(cor,esc,jan){
+    for(var x=-30;x<1230;x+=32+r()*12){
+      var b=30+120*Math.exp(-Math.pow((x-110)/300,2))+95*Math.exp(-Math.pow((x-1190)/230,2))+70*Math.exp(-Math.pow((x-560)/160,2));
+      var h=b*esc+r()*45,w=30+r()*16,y=520-h;
+      o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+cor+'"/>';
+      o+='<rect x="'+(x-3)+'" y="'+(y-4)+'" width="'+(w+6)+'" height="5" fill="'+cor+'"/>';
+      if(r()<.25)o+='<rect x="'+(x+6)+'" y="'+(y-18)+'" width="14" height="14" fill="'+cor+'"/>';
+      if(jan)for(var k=0;k<3;k++)if(r()<.45)o+='<rect x="'+(x+6+r()*(w-16))+'" y="'+(y+10+k*26)+'" width="5" height="8" fill="#ffd400" opacity=".9"/>';
+    }
+  }
+  casas("#1a0808",1.45,false);
+  casas("#000",1,true);
+  o+='<rect x="64" y="110" width="7" height="420" fill="#000"/><rect x="48" y="128" width="40" height="5" fill="#000"/>';
+  o+='<path d="M0 150Q120 205 240 160T480 175" stroke="#000" stroke-width="2.5" fill="none"/><path d="M0 135Q140 190 270 140T520 158" stroke="#000" stroke-width="2.5" fill="none"/>';
+  $("cena").innerHTML=o;
+}
+cena();
+function mostrar(n){["login","home","carregando","jogo"].forEach(function(k){$(k).hidden=k!==n});window.scrollTo(0,0)}
+var frases=["Amarrando as chuteiras...","Enchendo a bola...","Chamando a galera da rua...","Entrando em campo..."];
+function iniciar(){
+  mostrar("carregando");
+  var p=0,id=setInterval(function(){
+    p+=p<70?2+Math.random()*4:p<92?1+Math.random()*2:.45;
+    if(p>=100){p=100;clearInterval(id);setTimeout(entrar,500)}
+    $("fill").style.width=p+"%";$("pct").textContent=Math.floor(p)+"%";
+    $("frase").textContent=frases[Math.min(3,Math.floor(p/26))];
+  },90);
+}
+function entrar(){
+  mostrar("jogo");
+  if(JOGO_URL||JOGO_B64){var f=document.createElement("iframe");f.title="Rua ao Estrelato";f.allowFullscreen=true;f.setAttribute("allow","fullscreen; autoplay; gamepad");if(JOGO_B64){f.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(JOGO_B64),function(c){return c.charCodeAt(0)}))}else{f.src=JOGO_URL}$("area").innerHTML="";$("area").style.padding="0";$("area").appendChild(f)}
+}
+document.querySelectorAll("[data-jogar]").forEach(function(b){b.addEventListener("click",iniciar)});
+$("sair").addEventListener("click",function(){$("area").innerHTML="";mostrar("home")});
+
+var db=null,uid=null,jaCad=false,total=null,tm=null,fila=Promise.resolve(),LS="rae_perfil",perfil={nome:"",email:""};
+try{var lc=JSON.parse(localStorage.getItem(LS)||"null");if(lc&&typeof lc==="object")perfil=Object.assign(perfil,lc)}catch(e){}
+function campos(){document.querySelectorAll("[data-campo]").forEach(function(i){i.value=perfil[i.dataset.campo]||""})}
+function contador(){
+  var off=total===-1||(!db&&total===null);
+  var t=off?"":total===null?"Contando jogadores...":total+(total===1?" jogador já criou login":" jogadores já criaram login");
+  document.querySelectorAll("[data-contador]").forEach(function(e){e.hidden=off;e.textContent="🔥 "+t});
+}
+function rotulo(){var r=jaCad||(!db&&!!(perfil.nome&&perfil.email));$("lt").textContent=r?"Bem-vindo de volta!":"Crie seu login";$("entrar").textContent=r?"ENTRAR":"CRIAR LOGIN"}
+function liberar(){$("espera").hidden=true;$("form-login").hidden=false;campos();rotulo();contador()}
+function marcar(t){$("salvo").textContent=t}
+function salvarLocal(){try{localStorage.setItem(LS,JSON.stringify(perfil))}catch(e){}}
+function dados(){return{nome:perfil.nome,email:perfil.email}}
+function gravar(){
+  salvarLocal();
+  if(!(jaCad&&db&&uid)){marcar("Salvo neste aparelho ✓");return}
+  marcar("Salvando...");clearTimeout(tm);
+  tm=setTimeout(function(){var c=dados();
+    fila=fila.then(function(){return db.doc("data/users/"+uid+"/perfil").set(c)}).then(function(){marcar("Salvo ✓")}).catch(function(){marcar("Não foi possível salvar agora")});
+  },300);
+}
+document.addEventListener("input",function(e){
+  var c=e.target.dataset&&e.target.dataset.campo;if(!c)return;
+  perfil[c]=e.target.value;
+  document.querySelectorAll('[data-campo="'+c+'"]').forEach(function(i){if(i!==e.target)i.value=e.target.value});
+  gravar();
+});
+document.querySelectorAll("#form-login input").forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")$("entrar").click()})});
+function entrarSite(){$("ola").textContent="Olá, "+(perfil.nome.trim().split(" ")[0]||"craque")+"! ⚽";campos();mostrar("home")}
+$("entrar").addEventListener("click",async function(){
+  var er=$("erro");er.textContent="";
+  if(!perfil.nome.trim()||!/^\S+@\S+\.\S+$/.test(perfil.email.trim())){er.textContent="Preencha o seu nome e um e-mail válido.";return}
+  salvarLocal();
+  if(db&&uid&&!jaCad){
+    try{await db.doc("data/users/"+uid+"/perfil").set(dados());await db.doc("cadastros/"+uid).set({criado:Date.now()});jaCad=true}
+    catch(e){er.textContent="Não consegui criar o login agora. Tente de novo.";return}
+  }
+  entrarSite();
+});
+document.querySelectorAll('[data-campo="email"]').forEach(function(i){i.setAttribute("autocapitalize","none");i.setAttribute("autocorrect","off");i.spellcheck=false});
+document.querySelectorAll('[data-campo="nome"]').forEach(function(i){i.setAttribute("autocapitalize","words")});
+$("sair-conta").addEventListener("click",function(){campos();rotulo();mostrar("login")});
+var infoEl=$("info");
+function fecharInfo(){infoEl.hidden=true;$("btn-info").focus()}
+$("btn-info").addEventListener("click",function(){infoEl.hidden=false;$("info-x").focus()});
+$("info-x").addEventListener("click",fecharInfo);
+infoEl.addEventListener("click",function(e){if(e.target===infoEl)fecharInfo()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!infoEl.hidden)fecharInfo()});
+(async function(){
+  var t=setTimeout(liberar,8000);
+  try{
+    var u=await claude.use("user");db=await claude.use("db");
+    uid=u&&db?await u.id():null;if(!uid)db=null;
+    if(db){
+      db.collection("cadastros").onSnapshot(function(s){total=s.size;contador()},function(){total=-1;contador()});
+      var s=await db.doc("data/users/"+uid+"/perfil").get();
+      if(s.exists){var d=s.data()||{};perfil={nome:String(d.nome||""),email:String(d.email||"")};jaCad=true;salvarLocal()}
+    }
+  }catch(e){db=null}
+  clearTimeout(t);liberar();
+})();
+</script>
+</body>
+</html>
